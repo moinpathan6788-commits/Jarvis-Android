@@ -1,0 +1,221 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: radial-gradient(
+        circle at center,
+        #071b32 0%,
+        #020812 55%,
+        #000000 100%
+    );
+    color: #00d9ff;
+    font-family: Arial, sans-serif;
+}
+
+.hud-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(0,180,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,180,255,.04) 1px, transparent 1px);
+    background-size: 35px 35px;
+    pointer-events: none;
+}
+
+.interface {
+    position: relative;
+    z-index: 1;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    padding: 25px 15px;
+}
+
+.top-bar {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar h1 {
+    font-size: 23px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px #00d9ff;
+}
+
+.system-status {
+    font-size: 10px;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #00ff99;
+    box-shadow: 0 0 12px #00ff99;
+    animation: pulse 1.5s infinite;
+}
+
+.reactor-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reactor {
+    width: min(75vw, 340px);
+    aspect-ratio: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 0 15px #0077ff);
+}
+
+.reactor > div {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.outer-ring {
+    width: 100%;
+    height: 100%;
+    border: 2px solid #008cff;
+    border-left-color: transparent;
+    border-right-color: #00eaff;
+    animation: rotate 12s linear infinite;
+    box-shadow: 0 0 15px #008cff;
+}
+
+.dashed-ring {
+    width: 85%;
+    height: 85%;
+    border: 2px dashed #00cfff;
+    animation: rotate 20s linear infinite reverse;
+}
+
+.middle-ring {
+    width: 68%;
+    height: 68%;
+    border: 3px solid #0077ff;
+    border-top-color: transparent;
+    animation: rotate 7s linear infinite;
+    box-shadow: 0 0 20px #0077ff;
+}
+
+.inner-ring {
+    width: 48%;
+    height: 48%;
+    border: 2px solid #00eaff;
+    box-shadow: inset 0 0 20px #0077ff,
+                0 0 20px #00cfff;
+}
+
+.arc {
+    width: 110%;
+    height: 110%;
+    border: 1px solid transparent;
+    border-top: 2px solid #00eaff;
+    border-bottom: 2px solid #008cff;
+}
+
+.arc-one {
+    animation: rotate 5s linear infinite;
+}
+
+.arc-two {
+    width: 95%;
+    height: 95%;
+    border-top-color: #0077ff;
+    animation: rotate 8s linear infinite reverse;
+}
+
+.reactor-core {
+    width: 34%;
+    height: 34%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, #0064a8, #001326);
+    border: 2px solid #00d9ff;
+    box-shadow: 0 0 25px #00aaff,
+                inset 0 0 20px #00aaff;
+    color: white;
+    z-index: 2;
+}
+
+.reactor-core span {
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+.reactor-core strong {
+    font-size: 35px;
+    text-shadow: 0 0 15px #00d9ff;
+}
+
+.clock-section {
+    text-align: center;
+}
+
+#clock {
+    font-size: clamp(35px, 10vw, 55px);
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px #00aaff;
+}
+
+#date {
+    margin-top: 10px;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.system-info {
+    text-align: center;
+    line-height: 2.2;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.operational {
+    color: #00ff99;
+    text-shadow: 0 0 10px #00ff99;
+}
+
+footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #0088aa;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .3; }
+        }
+    
+
